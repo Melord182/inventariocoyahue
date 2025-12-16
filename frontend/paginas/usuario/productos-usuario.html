@@ -341,7 +341,7 @@
           const qrUrlRaw = p.codigo_qr.imagen_qr_url || p.codigo_qr.imagen_qr;
           if (qrUrlRaw) {
             const qrFinalUrl = qrUrlRaw.startsWith("/media/")
-              ? `http://127.0.0.1:8000${qrUrlRaw}`
+              ? `${qrUrlRaw}`
               : qrUrlRaw;
             qrHtml = `
               <img src="${qrFinalUrl}" alt="QR del producto"

@@ -215,14 +215,28 @@
 
         col.innerHTML = `
           <div class="card h-100 p-3 text-center" style="cursor:pointer;" onclick="verDetalle(${c.id})">
-            <img src="${imagen}" alt="${c.nombre}" 
-                 style="max-height:120px;object-fit:contain;" class="mb-3">
+            <img src="${imagen}" alt="${c.nombre}"
+                 style="max-height:120px;object-fit:contain;cursor:pointer;" 
+                 class="mb-3 categoria-img">
             <h6 class="fw-bold mb-2">${c.nombre || "Sin nombre"}</h6>
             <small class="text-muted">ID: ${c.id}</small>
           </div>
         `;
 
         cont.appendChild(col);
+
+        // 👉 Click en la imagen: ir a productos-usuario con filtro por categoría
+        const imgEl = col.querySelector(".categoria-img");
+        if (imgEl) {
+          imgEl.addEventListener("click", (ev) => {
+            ev.stopPropagation(); // evita que dispare verDetalle
+            const params = new URLSearchParams({
+              categoria: String(c.id),
+              nombre: c.nombre || ""
+            });
+            window.location.href = `productos-usuario.html?${params.toString()}`;
+          });
+        }
       });
     }
 
@@ -243,7 +257,7 @@
 
         contenido.innerHTML = `
           <div class="text-center mb-4">
-            <img src="${imagen}" alt="${c.nombre}" 
+            <img src="${imagen}" alt="${c.nombre}"
                  style="max-height:200px;object-fit:contain;" class="rounded border">
           </div>
           <div class="row">

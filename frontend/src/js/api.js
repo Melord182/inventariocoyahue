@@ -2,7 +2,7 @@
 // Helper global para consumir la API Django protegida con JWT
 
 // Ajusta si tu backend corre en otra URL o puerto
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "";
 
 // Prefijo de las vistas del router:
 // Proyecto: path('api/', include('app_inventario.urls'))

@@ -16,12 +16,12 @@ function normalizarProveedor(p) {
   if (!p || typeof p !== "object") return {};
   return {
     id: p.id,
-    nombre: p.nombre || p.nombre_fantasia || "",
-    rut: p.rut || p.rut_empresa || "",
-    contacto: p.contacto || p.nombre_contacto || "",
-    telefono: p.telefono || p.fono || "",
-    email: p.email || p.correo || p.correo_electronico || "",
-    ubicacion: p.ubicacion || p.direccion || "",
+    nombre: p.nombre || "",
+    rut: p.rut || "",
+    contacto: p.contacto || "",
+    telefono: p.telefono || "",
+    email: p.email || p.correo || "", // para mostrar
+    ubicacion: p.ubicacion || "",
   };
 }
 
@@ -83,7 +83,7 @@ async function cargarProveedoresLista() {
 
   try {
     const res = await API.get("proveedores/"); // GET /api/api/proveedores/
-    const lista = Array.isArray(res) ? res : (res.results || []);
+    const lista = Array.isArray(res) ? res : res.results || [];
     proveedoresCache = lista.map(normalizarProveedor);
 
     aplicarFiltrosYRender();
@@ -171,24 +171,28 @@ function renderTablaProveedores(lista) {
 // -----------------------------------------------------------
 
 function initAgregarProveedor() {
-  const form = document.getElementById("formProveedor");
-  if (!form) return;
+  // 🔴 Antes buscabas "formProveedor" → nunca lo encontraba
+  const form = document.getElementById("formAgregarProveedor");
+  if (!form) {
+    console.warn("No se encontró formAgregarProveedor en agregar.html");
+    return;
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const nombre = document.getElementById("nombre")?.value.trim() || "";
     const rut = document.getElementById("rut")?.value.trim() || "";
-    const contacto =
-      document.getElementById("contacto")?.value.trim() || "";
-    const telefono =
-      document.getElementById("telefono")?.value.trim() || "";
-    const email = document.getElementById("email")?.value.trim() || "";
-    const ubicacion =
-      document.getElementById("ubicacion")?.value.trim() || "";
+    const contacto = document.getElementById("contacto")?.value.trim() || "";
+    const telefono = document.getElementById("telefono")?.value.trim() || "";
+    const correo = document.getElementById("correo")?.value.trim() || "";
 
     if (!nombre) {
       alert("El nombre es obligatorio.");
+      return;
+    }
+    if (!rut) {
+      alert("El RUT es obligatorio.");
       return;
     }
     if (!contacto) {
@@ -201,8 +205,7 @@ function initAgregarProveedor() {
       rut,
       contacto,
       telefono,
-      email,
-      ubicacion,
+      correo, // coincide con el modelo: correo = models.EmailField()
     };
 
     try {
@@ -240,15 +243,13 @@ async function initEditarProveedor() {
     const rut = document.getElementById("rut");
     const contacto = document.getElementById("contacto");
     const telefono = document.getElementById("telefono");
-    const email = document.getElementById("email");
-    const ubicacion = document.getElementById("ubicacion");
+    const correo = document.getElementById("correo");
 
     if (nombre) nombre.value = n.nombre;
     if (rut) rut.value = n.rut;
     if (contacto) contacto.value = n.contacto;
     if (telefono) telefono.value = n.telefono;
-    if (email) email.value = n.email;
-    if (ubicacion) ubicacion.value = n.ubicacion;
+    if (correo) correo.value = n.email;
   } catch (err) {
     console.error("Error al cargar proveedor:", err);
     alert("No se pudo cargar la información del proveedor.");
@@ -260,13 +261,9 @@ async function initEditarProveedor() {
 
     const nombre = document.getElementById("nombre")?.value.trim() || "";
     const rut = document.getElementById("rut")?.value.trim() || "";
-    const contacto =
-      document.getElementById("contacto")?.value.trim() || "";
-    const telefono =
-      document.getElementById("telefono")?.value.trim() || "";
-    const email = document.getElementById("email")?.value.trim() || "";
-    const ubicacion =
-      document.getElementById("ubicacion")?.value.trim() || "";
+    const contacto = document.getElementById("contacto")?.value.trim() || "";
+    const telefono = document.getElementById("telefono")?.value.trim() || "";
+    const correo = document.getElementById("correo")?.value.trim() || "";
 
     if (!nombre) {
       alert("El nombre es obligatorio.");
@@ -282,8 +279,7 @@ async function initEditarProveedor() {
       rut,
       contacto,
       telefono,
-      email,
-      ubicacion,
+      correo,
     };
 
     try {

@@ -611,7 +611,7 @@ async function cargarDetalleProducto(id) {
 
       if (qrUrl) {
         if (qrUrl.startsWith("/media/")) {
-          qrImg.src = `http://127.0.0.1:8000${qrUrl}`;
+          qrImg.src = `${qrUrl}`;
         } else {
           qrImg.src = qrUrl;
         }
